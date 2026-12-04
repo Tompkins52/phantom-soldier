@@ -361,3 +361,14 @@ body.room-page .steps h3{font-weight:700}
 @media (min-width:700px){.yours-row{grid-template-columns:minmax(0,1fr) 220px;gap:40px}}
 
 @media print{.rig .disc,.arm,.needle,.rec-art .disc,.rec-player,.yours-sleeve{display:none!important}.rec-art.lift{margin-top:0}}
+
+/* ------------------------------------------------------------------ older browsers (before container units, 2022): sleeves only, no records */
+@supports not (width:1cqw){
+  .rig{aspect-ratio:auto;max-width:260px;margin:0}
+  .rig .sleeve{position:relative;left:auto;top:auto;width:100%}
+  .rig .disc,.rig .arm,.rec-art.lift .disc{display:none}
+  .rec-art.lift{margin-top:0}
+  .stencil b{font-size:22px}
+  .stencil i,.stencil-foot{font-size:9px}
+  .yours-sleeve .stencil b{font-size:12px}
+}
