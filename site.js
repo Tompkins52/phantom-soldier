@@ -147,6 +147,7 @@
   /* ---------------------------------------------------------------- records: the turntable and the crate
      Sleeves are in the HTML. The records, their labels and the tonearm are drawn here, so a page with no
      JavaScript shows the covers and the words and nothing looks broken. */
+  root.classList.add('js-records');
   var discN = 0;
   var STAR = 'M12 1.6l2.9 7.2 7.7.5-6 4.9 2 7.5-6.6-4.3-6.6 4.3 2-7.5-6-4.9 7.7-.5z';
   var ARM = '<svg viewBox="0 0 44 204"><defs><linearGradient id="ps-arm-g" x1="0" x2="1"><stop offset="0" stop-color="#8b939b"/><stop offset=".45" stop-color="#eef1f3"/><stop offset="1" stop-color="#6b737b"/></linearGradient></defs>' +
@@ -182,14 +183,39 @@
     scope = scope || doc;
     var rig = scope.querySelector('[data-rig]');
     if (rig && !rig.querySelector('.disc')) {
+      // the record on the turntable is whatever the site player plays (the data-audio lines on <body>)
+      var sArt = body.getAttribute('data-audio-art'), sHref = body.getAttribute('data-audio-href'), sTitle = body.getAttribute('data-audio-title');
+      var sleeve = rig.querySelector('.sleeve'), simg = sleeve && sleeve.querySelector('img'), klink = scope.querySelector('.deck-k a');
+      if (sArt && simg && simg.getAttribute('src') !== sArt) { simg.src = sArt; simg.alt = 'Cover art for ' + (sTitle || 'the song playing'); }
+      if (sHref && sleeve && sleeve.getAttribute('href') !== sHref) sleeve.setAttribute('href', sHref);
+      if (klink && sHref && sTitle) { klink.setAttribute('href', sHref); klink.textContent = sTitle; }
       var disc = discEl(''); rig.insertBefore(disc, rig.firstChild);
       var arm = doc.createElement('span'); arm.className = 'arm'; arm.setAttribute('aria-hidden', 'true'); arm.innerHTML = ARM; rig.appendChild(arm);
       disc.addEventListener('click', function () { if (window.PS) window.PS.toggle(); });
       if (reduce) rig.classList.add('is-out'); else setTimeout(function () { rig.classList.add('is-out'); }, 420);   // the record slides out of its sleeve
     }
+    // covers on song pages and the Music page get their record, lifted out of the sleeve
+    var covers = scope.querySelectorAll('main.song .side > .cover, main.song .side > .cover-wrap, .release > .cover');
+    for (var k = 0; k < covers.length; k++) liftCover(covers[k]);
+    var blanks = scope.querySelectorAll('.rec-art[data-blank]');
+    for (var j = 0; j < blanks.length; j++) if (!blanks[j].querySelector('.disc')) blanks[j].insertBefore(discEl('blank'), blanks[j].firstChild);
+    // on the page of the song the site player plays, that page's record turns with it
+    var side = scope.querySelector('main.song .side');
+    if (side && location.pathname.replace(/\/?$/, '/') === (body.getAttribute('data-audio-href') || '')) side.classList.add('is-site-song');
     var crates = scope.querySelectorAll('[data-crate]');
     for (var c = 0; c < crates.length; c++) initCrate(crates[c]);
     paintPlayButtons(root.classList.contains('ps-playing'));
+  }
+  function liftCover(el) {
+    if (el.closest('.lift-wrap')) return;
+    var wrap = doc.createElement('span'); wrap.className = 'lift-wrap';
+    var art = doc.createElement('span'); art.className = 'rec-art lift';
+    var sl = doc.createElement('span'); sl.className = 'sleeve';
+    el.parentNode.insertBefore(wrap, el);
+    sl.appendChild(el); art.appendChild(discEl('')); art.appendChild(sl); wrap.appendChild(art);
+    if (reduce || !('IntersectionObserver' in window)) { art.classList.add('is-up'); return; }
+    var seen = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { art.classList.add('is-up'); seen.disconnect(); } }, { threshold: 0.4 });
+    seen.observe(sl);
   }
   function initCrate(crate) {
     if (crate.__ps) return; crate.__ps = 1;
@@ -252,6 +278,7 @@
       holder.appendChild(f);
     }
     holder.hidden = false; b.hidden = true;
+    var also = rec.querySelector('.rec-also'); if (also) also.hidden = false;
   });
   initRecords(doc);
 
@@ -286,7 +313,7 @@
         var want = Array.prototype.map.call(nd.querySelectorAll('link[rel="stylesheet"][href^="/"]'), function (l) { return l.getAttribute('href'); });
         var have = Array.prototype.map.call(doc.querySelectorAll('link[rel="stylesheet"][href^="/"]'), function (l) { return l.getAttribute('href'); });
         var adds = want.filter(function (h) { return have.indexOf(h) === -1; });
-        return Promise.all(adds.map(function (h) { return new Promise(function (res) { var l = doc.createElement('link'); l.rel = 'stylesheet'; l.href = h; l.onload = l.onerror = res; var m = doc.querySelector('link[href="/motion.css"]'); if (m) doc.head.insertBefore(l, m); else doc.head.appendChild(l); }); }))
+        return Promise.all(adds.map(function (h) { return new Promise(function (res) { var l = doc.createElement('link'); l.rel = 'stylesheet'; l.href = h; l.onload = l.onerror = res; var m = doc.querySelector('link[href="/records.css"]') || doc.querySelector('link[href="/motion.css"]'); if (m) doc.head.insertBefore(l, m); else doc.head.appendChild(l); }); }))
           .then(function () { return { nd: nd, nm: nm, want: want }; });
       }).then(function (x) {
         var swap = function () {
@@ -305,7 +332,7 @@
           if (target) target.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
           if (typeof paintProg === 'function') requestAnimationFrame(paintProg);
         };
-        if (doc.startViewTransition && !reduce) doc.startViewTransition(swap); else swap();
+        if (doc.startViewTransition && !reduce) { var vt = doc.startViewTransition(swap); if (vt && vt.finished && vt.finished.catch) { vt.finished.catch(function () {}); vt.ready.catch(function () {}); } } else swap();
       }).catch(function () { location.href = u.href; });
     }
     doc.addEventListener('click', function (e) {
@@ -350,7 +377,7 @@
     if (!frame) return;
     var was = frame.__psPlaying === true;
     frame.__psPlaying = playing;
-    var spun = frame.closest ? frame.closest('.rec') : null; if (spun) spun.classList.toggle('is-playing', playing);
+    var spun = frame.closest ? frame.closest('.rec, .release, main.song .side') : null; if (spun) spun.classList.toggle('is-playing', playing);
     if (!playing) { frame.__psPauseAt = 0; return; }
     var since = frame.__psPauseAt ? Date.now() - frame.__psPauseAt : -1;
     if (since >= 0 && since < 3000) {
