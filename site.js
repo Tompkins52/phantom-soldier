@@ -144,6 +144,117 @@
   }
   initMotion(doc);
 
+  /* ---------------------------------------------------------------- records: the turntable and the crate
+     Sleeves are in the HTML. The records, their labels and the tonearm are drawn here, so a page with no
+     JavaScript shows the covers and the words and nothing looks broken. */
+  var discN = 0;
+  var STAR = 'M12 1.6l2.9 7.2 7.7.5-6 4.9 2 7.5-6.6-4.3-6.6 4.3 2-7.5-6-4.9 7.7-.5z';
+  var ARM = '<svg viewBox="0 0 44 204"><defs><linearGradient id="ps-arm-g" x1="0" x2="1"><stop offset="0" stop-color="#8b939b"/><stop offset=".45" stop-color="#eef1f3"/><stop offset="1" stop-color="#6b737b"/></linearGradient></defs>' +
+    '<rect x="14.5" y="0" width="15" height="14" rx="2.5" fill="#2b3037" stroke="#474f59" stroke-width="1"/>' +
+    '<rect x="20" y="10" width="4" height="168" rx="2" fill="url(#ps-arm-g)"/>' +
+    '<circle cx="22" cy="22" r="11" fill="#1a1f26" stroke="#414a54" stroke-width="1.5"/><circle cx="22" cy="22" r="4" fill="#b3bbc2"/>' +
+    '<g transform="rotate(17 22 174)"><rect x="15.5" y="170" width="13" height="25" rx="2.2" fill="#20252c" stroke="#4a535d" stroke-width="1"/><rect x="19" y="193" width="6" height="5" rx="1" fill="#cfd5da"/><path d="M28.5 177h7.5" stroke="#b3bbc2" stroke-width="2" stroke-linecap="round"/></g></svg>';
+  function discEl(kind) {
+    var d = doc.createElement('span'); d.className = 'disc'; d.setAttribute('aria-hidden', 'true');
+    var id = 'ps-ring-' + (++discN), label;
+    if (kind === 'blank') {
+      label = '<circle cx="50" cy="50" r="50" fill="#EDE5D3"/><circle cx="50" cy="50" r="45.5" fill="none" stroke="rgba(58,46,31,.28)" stroke-width=".8"/>';
+    } else {
+      label = '<circle cx="50" cy="50" r="50" fill="#9E1B32"/><circle cx="50" cy="50" r="47" fill="none" stroke="rgba(255,255,255,.38)" stroke-width=".7"/>' +
+        '<path id="' + id + '" d="M50 50m-35.5 0a35.5 35.5 0 1 1 71 0a35.5 35.5 0 1 1 -71 0" fill="none"/>' +
+        '<text font-family="IBM Plex Sans Condensed,Arial Narrow,Arial,sans-serif" font-size="8.6" font-weight="600" fill="#fff"><textPath href="#' + id + '" textLength="219" lengthAdjust="spacing">PHANTOM SOLDIER ★ PHANTOM SOLDIER ★ </textPath></text>' +
+        '<path fill="#fff" transform="translate(41 20.6) scale(.75)" d="' + STAR + '"/>';
+    }
+    d.innerHTML = '<span class="disc-spin"><svg class="disc-label" viewBox="0 0 100 100">' + label +
+      '<circle cx="50" cy="50" r="11" fill="none" stroke="rgba(0,0,0,.16)" stroke-width=".9"/><circle cx="50" cy="50" r="4.4" fill="#0b0b0d"/></svg></span><i class="disc-sheen"></i>';
+    return d;
+  }
+  function paintPlayButtons(on) {
+    var bs = doc.querySelectorAll('[data-play]');
+    for (var i = 0; i < bs.length; i++) {
+      bs[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      var t = bs[i].querySelector('.needle-t'); if (t) t.textContent = on ? 'Pause' : 'Play';
+    }
+    var ks = doc.querySelectorAll('.deck-k span');
+    for (var k = 0; k < ks.length; k++) ks[k].textContent = on ? 'Now playing' : 'On the turntable';
+  }
+  function initRecords(scope) {
+    scope = scope || doc;
+    var rig = scope.querySelector('[data-rig]');
+    if (rig && !rig.querySelector('.disc')) {
+      var disc = discEl(''); rig.insertBefore(disc, rig.firstChild);
+      var arm = doc.createElement('span'); arm.className = 'arm'; arm.setAttribute('aria-hidden', 'true'); arm.innerHTML = ARM; rig.appendChild(arm);
+      disc.addEventListener('click', function () { if (window.PS) window.PS.toggle(); });
+      if (reduce) rig.classList.add('is-out'); else setTimeout(function () { rig.classList.add('is-out'); }, 420);   // the record slides out of its sleeve
+    }
+    var crates = scope.querySelectorAll('[data-crate]');
+    for (var c = 0; c < crates.length; c++) initCrate(crates[c]);
+    paintPlayButtons(root.classList.contains('ps-playing'));
+  }
+  function initCrate(crate) {
+    if (crate.__ps) return; crate.__ps = 1;
+    var recs = Array.prototype.slice.call(crate.querySelectorAll('.rec'));
+    recs.forEach(function (rec) {
+      var art = rec.querySelector('.rec-art');
+      if (art && !art.querySelector('.disc')) art.insertBefore(discEl(rec.classList.contains('rec-yours') ? 'blank' : ''), art.firstChild);
+    });
+    var dots = doc.createElement('ol'); dots.className = 'crate-dots'; dots.setAttribute('aria-hidden', 'true');
+    recs.forEach(function () { dots.appendChild(doc.createElement('li')); });
+    crate.parentNode.insertBefore(dots, crate.nextSibling);
+    var queued = false;
+    function measure() {
+      queued = false;
+      var box = crate.getBoundingClientRect(), mid = box.left + box.width / 2, best = 0, bd = 1e9;
+      recs.forEach(function (r, n) { var b = r.getBoundingClientRect(), d = Math.abs(b.left + b.width / 2 - mid); if (d < bd) { bd = d; best = n; } });
+      recs.forEach(function (r, n) { r.classList.toggle('is-front', n === best); });
+      for (var n = 0; n < dots.children.length; n++) dots.children[n].classList.toggle('on', n === best);
+    }
+    crate.addEventListener('scroll', function () { if (!queued) { queued = true; requestAnimationFrame(measure); } }, { passive: true });
+    // arrows for a mouse: one sleeve at a time
+    var nav = crate.parentNode.querySelector('[data-crate-nav]');
+    if (nav) {
+      nav.hidden = false;
+      var btns = nav.querySelectorAll('button');
+      var paintNav = function () {
+        var max = crate.scrollWidth - crate.clientWidth - 2;
+        for (var i = 0; i < btns.length; i++) btns[i].disabled = btns[i].getAttribute('data-dir') === '-1' ? crate.scrollLeft < 2 : crate.scrollLeft > max;
+      };
+      nav.addEventListener('click', function (e) {
+        var b = e.target.closest ? e.target.closest('button') : null; if (!b) return;
+        var step = recs[0] ? recs[0].getBoundingClientRect().width + 30 : 330;
+        crate.scrollBy({ left: step * parseInt(b.getAttribute('data-dir'), 10), behavior: reduce ? 'auto' : 'smooth' });
+      });
+      crate.addEventListener('scroll', paintNav, { passive: true }); window.addEventListener('resize', paintNav); paintNav();
+    }
+    window.addEventListener('resize', function () { if (!queued) { queued = true; requestAnimationFrame(measure); } });
+    // the front record lifts out of the crate once the crate is on screen
+    if ('IntersectionObserver' in window && !reduce) {
+      var once = new IntersectionObserver(function (es) { if (es[0].isIntersecting) { measure(); once.disconnect(); } }, { threshold: 0.3 });
+      once.observe(crate);
+    } else { measure(); }
+  }
+  // "Play it" on a record puts that record's Spotify player under it. The players load only when asked for.
+  doc.addEventListener('click', function (e) {
+    var t = e.target && e.target.closest ? e.target : null; if (!t) return;
+    var pb = t.closest('[data-play]');
+    if (pb) { e.preventDefault(); if (window.PS) window.PS.toggle(); return; }
+    var b = t.closest('[data-listen]'); if (!b) return;
+    var rec = b.closest('.rec'), holder = rec && rec.querySelector('.rec-player'); if (!holder) return;
+    e.preventDefault();
+    if (!holder.firstChild) {
+      var f = doc.createElement('iframe');
+      f.title = 'Play ' + (rec.getAttribute('data-title') || 'this record') + ' on Spotify';
+      f.height = rec.getAttribute('data-spotify-h') || '152';
+      f.setAttribute('allow', 'autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture');
+      f.src = 'https://open.spotify.com/embed/' + rec.getAttribute('data-spotify') + '?utm_source=generator&theme=0';
+      var asked = false;
+      f.addEventListener('load', function () { if (asked) return; asked = true; setTimeout(function () { if (f.__psPlaying !== true) tellEmbed(f, 'toggle'); }, 900); });
+      holder.appendChild(f);
+    }
+    holder.hidden = false; b.hidden = true;
+  });
+  initRecords(doc);
+
   /* ---------------------------------------------------------------- soft navigation: the music keeps playing between pages */
   if ('fetch' in window && window.history && history.pushState && doc.getElementById('main')) {
     try { history.scrollRestoration = 'manual'; } catch (e) {}
@@ -184,9 +295,12 @@
           var fresh = doc.importNode(x.nm, true);
           doc.getElementById('main').replaceWith(fresh);
           setNav(u.pathname);
+          var keep = ['has-radio', 'beat'].filter(function (k) { return body.classList.contains(k); });
+          body.className = (x.nd.body.className + ' ' + keep.join(' ')).trim();
           if (push) history.pushState({ soft: 1 }, '', u.href);
           runScripts(x.nd);
           initMotion(fresh);
+          initRecords(fresh);
           var target = u.hash ? doc.getElementById(u.hash.slice(1)) : null;
           if (target) target.scrollIntoView({ block: 'start' }); else window.scrollTo(0, 0);
           if (typeof paintProg === 'function') requestAnimationFrame(paintProg);
@@ -236,6 +350,7 @@
     if (!frame) return;
     var was = frame.__psPlaying === true;
     frame.__psPlaying = playing;
+    var spun = frame.closest ? frame.closest('.rec') : null; if (spun) spun.classList.toggle('is-playing', playing);
     if (!playing) { frame.__psPauseAt = 0; return; }
     var since = frame.__psPauseAt ? Date.now() - frame.__psPauseAt : -1;
     if (since >= 0 && since < 3000) {
@@ -346,7 +461,7 @@
     hint.textContent = title + ' starts on your first tap or click. Mute is the speaker.';
     armGo = function (e) {
       if (e && e.type === 'keydown' && e.key !== 'Enter' && e.key !== ' ') return;
-      if (e && e.target && e.target.closest && e.target.closest('.radio button')) return;   // the bar's own buttons speak for themselves
+      if (e && e.target && e.target.closest && e.target.closest('.radio button, [data-play], .rig .disc')) return;   // the bar's own buttons and the turntable speak for themselves
       if (bar.classList.contains('collapsed')) return;
       play();
     };
@@ -376,10 +491,13 @@
   });
   audio.addEventListener('timeupdate', function () {
     if (audio.duration) fill.style.width = (audio.currentTime / audio.duration * 100) + '%';
+    if (audio.duration) root.style.setProperty('--ps-prog', (audio.currentTime / audio.duration).toFixed(4));
     set(ss, tKey, audio.currentTime.toFixed(1));
   });
-  audio.addEventListener('pause', function () { if (!bar.classList.contains('ready')) paintPlay(false); stopVis(); });
-  audio.addEventListener('play', function () { paintPlay(true); startVis(); pauseEmbeds(null); });
+  function mark(on) { root.classList.toggle('ps-playing', on); paintPlayButtons(on); }
+  window.PS = { toggle: function () { if (audio.paused) play(); else pause(); } };
+  audio.addEventListener('pause', function () { if (!bar.classList.contains('ready')) paintPlay(false); stopVis(); mark(false); });
+  audio.addEventListener('play', function () { paintPlay(true); startVis(); pauseEmbeds(null); mark(true); });
   window.addEventListener('pagehide', function () { set(ss, tKey, audio.currentTime.toFixed(1)); });
   audio.addEventListener('ended', function () { paintPlay(false); stopVis(); set(ss, tKey, '0'); set(ss, 'ps-paused', '1'); kicker.textContent = 'Play it again?'; fill.style.width = '0'; });
 

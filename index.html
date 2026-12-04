@@ -70,11 +70,12 @@
 <meta name="theme-color" content="#0F1E2D">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600;700&family=IBM+Plex+Serif:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/site.css">
+<link rel="stylesheet" href="/records.css">
 <link rel="stylesheet" href="/motion.css">
 </head>
-<body data-audio="/assets/audio/i-want-to-want.mp3" data-audio-title="I Want to Want" data-audio-href="/i-want-to-want/" data-audio-art="/art/i-want-to-want.jpg">
+<body class="home room-page" data-audio="/assets/audio/i-want-to-want.mp3" data-audio-title="I Want to Want" data-audio-href="/i-want-to-want/" data-audio-art="/art/i-want-to-want.jpg">
 <a class="skip" href="#main">Skip to content</a>
 <header class="masthead">
   <div class="row">
@@ -94,19 +95,28 @@
 </header>
 <main id="main">
 
-<section class="hero" id="top" aria-label="Introduction">
-  <div class="inner">
-    <h1>Every veteran has a story they don't tell. Tell us yours.</h1>
-    <p class="tag">Nobody carries it alone. Not over there, not back here.</p>
-    <p class="lead">You tell the story, your way. It comes back as a song, written with you, for you and for the veterans who'll hear themselves in it. It costs you nothing. Everything the music earns goes to veteran suicide prevention.</p>
-    <div class="cta">
-      <a class="btn" href="/tell-your-story/">Tell your story</a>
+<section class="opening" id="top" aria-label="Introduction">
+  <div class="opening-in">
+    <!-- The record on the turntable is the song the site player plays (the data-audio lines on <body>). Change both together. -->
+    <div class="deck">
+      <div class="rig" data-rig>
+        <a class="sleeve" href="/i-want-to-want/"><img src="/art/i-want-to-want.jpg" width="1200" height="1200" alt="Cover art for I Want to Want: two dog paw prints pressed into freshly watered dirt"></a>
+      </div>
+      <div class="deck-row">
+        <p class="deck-k"><span>On the turntable</span><a href="/i-want-to-want/">I Want to Want</a></p>
+        <button class="needle" type="button" data-play aria-pressed="false"><svg class="i-play" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg><svg class="i-pause" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5h4v14H6zm8 0h4v14h-4z"/></svg><span class="needle-t">Play</span></button>
+      </div>
     </div>
-    <div class="hero-play">
-      <p class="hero-play-k">Start here. This is the song that started it all.</p>
-      <iframe class="player" title="Play Still Here on Spotify" src="https://open.spotify.com/embed/track/6cfE0H6rgiCl133P4uBbRU?utm_source=generator&amp;theme=0" height="152" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
+    <div class="opening-copy">
+      <h1>Every veteran has a story they don't tell. <em>Tell us yours.</em></h1>
+      <p class="tag">Nobody carries it alone. Not over there, not back here.</p>
+      <p class="lead">You tell the story, your way. It comes back as a song, written with you, for you and for the veterans who'll hear themselves in it. It costs you nothing. Everything the music earns goes to veteran suicide prevention.</p>
+      <div class="cta">
+        <a class="btn" href="/tell-your-story/">Tell your story</a>
+        <a class="btn ghost" href="#records">Hear the records</a>
+      </div>
+      <p class="out">The new single, <a href="/one-shot-at-a-time/">One Shot at a Time</a>, is out now on every major platform. First time here? Start with <a href="/still-here/">Still Here</a>, the song that started it all.</p>
     </div>
-    <p class="out">That's <a href="/still-here/">Still Here</a>, the first song; <a href="/still-here/">read where it came from</a>. The new single, <a href="/one-shot-at-a-time/">One Shot at a Time</a>, is out now on every major platform.</p>
   </div>
 </section>
 <div class="ribbon" role="presentation"><i></i><i></i><i></i></div>
@@ -127,90 +137,95 @@
   </div>
 </section>
 
-<!-- ================= NEW RELEASE ================= -->
-<section class="band" id="new">
-  <div class="wide">
-    <article class="feature">
-      <img class="cover" src="/art/one-shot-at-a-time.jpg" width="1200" height="1200"
-           alt="Cover art for One Shot at a Time: a porch light on in the rain, and a pair of worn boots by the front door"
-           onerror="this.style.display='none';this.parentNode.style.gridTemplateColumns='1fr'">
-      <div>
-        <h2>One Shot at a Time</h2>
-        <p class="when">New single, out now</p>
-        <p class="blurb">He's the one everybody calls, the one who never says no and always says he's fine. It's a duet in two halves, and her half is the answer he never got to hear: he was never the weight he thought he was. Check on your strong ones.</p>
-        <iframe class="player" title="Play One Shot at a Time on Spotify" src="https://open.spotify.com/embed/track/3RhpdBgvGUxqyDZ5pa6Ts7?utm_source=generator&amp;theme=0" height="152" loading="lazy" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"></iframe>
-        <div class="cta-row"><a class="btn" href="/one-shot-at-a-time/">Read the story behind it</a><a class="more-link" href="/music/">All the music</a></div>
-        <p class="also">Open it in <a href="https://open.spotify.com/track/3RhpdBgvGUxqyDZ5pa6Ts7">Spotify</a> or <a href="https://music.youtube.com/search?q=Phantom%20Soldier%20One%20Shot%20at%20a%20Time">YouTube Music</a>. Also on <a href="https://music.apple.com/us/search?term=Phantom%20Soldier%20One%20Shot%20at%20a%20Time">Apple Music</a> and <a href="https://music.amazon.com/search/Phantom%20Soldier%20One%20Shot%20at%20a%20Time">Amazon Music</a>.</p>
-      </div>
-    </article>
-  </div>
-</section>
-
-<!-- ================= STORIES ================= -->
-<section class="band navy stories" id="stories">
-  <div class="wide">
-    <div class="grid">
-      <div>
-        <h2>Where the songs come from</h2>
-        <p class="lead">Every song here started as one true thing. A drawing. A fact about concrete. A question somebody asked at work. Pick a song and read where it came from, then play it.</p>
-        <form class="picker" action="/stories/" method="get">
-          <label for="pick">Pick a song</label>
-          <div class="row">
-            <select id="pick" name="song">
-              <option value="/one-shot-at-a-time/">One Shot at a Time (new single)</option>
-              <option value="/i-want-to-want/">I Want to Want</option>
-              <option value="/i-cant-see-the-glass/">I Can't See the Glass</option>
-              <option value="/hard-to-break/">Hard to Break</option>
-              <option value="/still-here/">Still Here</option>
-              <option value="/all-the-wrong-reasons/">All the Wrong Reasons</option>
-            </select>
-            <button class="btn" type="submit">Read the story</button>
-          </div>
-        </form>
-        <p class="small">No names. That's the rule on every song, including the first ones. <a href="/stories/">All the stories</a></p>
-      </div>
-      <ul class="cards" aria-label="Songs">
-        <li><a href="/one-shot-at-a-time/">
-          <div class="thumb"><span>One Shot</span><img src="/art/one-shot-at-a-time.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-          <div><h3>One Shot at a Time <em>New single</em></h3><p>The one everybody leans on, who swears he's fine, and the answer he never got to hear.</p></div>
-        </a></li>
-        <li><a href="/i-want-to-want/">
-          <div class="thumb"><span>Want to Want</span><img src="/art/i-want-to-want.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-          <div><h3>I Want to Want</h3><p>Every reason to keep going, none of the feeling yet. The dogs, a patch of dirt, and the step before hope.</p></div>
-        </a></li>
-        <li><a href="/i-cant-see-the-glass/">
-          <div class="thumb"><span>See the Glass</span><img src="/art/i-cant-see-the-glass.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-          <div><h3>I Can't See the Glass</h3><p>It started as a drawing: a path, glass walls you can't see until you hit them, and the X's at the bottom.</p></div>
-        </a></li>
-        <li><a href="/hard-to-break/">
-          <div class="thumb"><span>Hard to Break</span><img src="/art/hard-to-break.jpg" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-          <div><h3>Hard to Break</h3><p>Concrete is crushed stone. Nothing standing anywhere wasn't broken first.</p></div>
-        </a></li>
-        <li><a href="/still-here/">
-          <div class="thumb"><span>Still Here</span><img src="https://i.scdn.co/image/ab67616d0000b27351948f9a5da53bc4637896a1" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-          <div><h3>Still Here</h3><p>The first song. A quiet house, ringing ears, and the stance the whole project is built on.</p></div>
-        </a></li>
-        <li><a href="/all-the-wrong-reasons/">
-          <div class="thumb"><span>Wrong Reasons</span><img src="https://i.scdn.co/image/ab67616d0000b27351948f9a5da53bc4637896a1" alt="" loading="lazy" onerror="this.style.display='none'"></div>
-          <div><h3>All the Wrong Reasons</h3><p>What do you tell a kid who wants to enlist? The honest answer takes half an hour.</p></div>
-        </a></li>
-      </ul>
+<!-- ================= THE RECORDS ================= -->
+<!-- One block per release, newest first. The empty sleeve stays last. The records themselves are drawn by site.js. -->
+<section class="band room crate-band" id="records">
+  <div class="wide crate-head">
+    <div>
+      <p class="kicker">The records</p>
+      <h2>Where the songs come from</h2>
+      <p class="lead">Every song here started as one true thing. A drawing. A fact about concrete. A question somebody asked at work. Pick a record, play it, and read where it came from.</p>
+    </div>
+    <div class="crate-nav" data-crate-nav hidden>
+      <button type="button" data-dir="-1" aria-label="Earlier records"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+      <button type="button" data-dir="1" aria-label="More records"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
     </div>
   </div>
+  <div class="crate" data-crate role="group" aria-label="Releases, newest first. Swipe or scroll sideways." tabindex="0">
+    <article class="rec" data-title="One Shot at a Time" data-spotify="track/3RhpdBgvGUxqyDZ5pa6Ts7">
+      <a class="rec-art" href="/one-shot-at-a-time/" tabindex="-1" aria-hidden="true"><span class="sleeve"><img src="/art/one-shot-at-a-time.jpg" width="1200" height="1200" alt="" loading="lazy"></span></a>
+      <p class="rec-k"><span>No. 5</span><span>Single</span><span>Dec 1, 2026</span><b class="flag">New</b></p>
+      <h3><a href="/one-shot-at-a-time/">One Shot at a Time</a></h3>
+      <p class="rec-p">The one everybody leans on, who swears he's fine, and the answer he never got to hear.</p>
+      <div class="rec-go"><button class="btn sm" type="button" data-listen>Play it</button><a class="more-link" href="/one-shot-at-a-time/">The story behind it</a></div>
+      <div class="rec-player" hidden></div>
+    </article>
+    <article class="rec" data-title="I Want to Want" data-spotify="track/21L5OSpNmNXjo7ZpnoGoHr">
+      <a class="rec-art" href="/i-want-to-want/" tabindex="-1" aria-hidden="true"><span class="sleeve"><img src="/art/i-want-to-want.jpg" width="1200" height="1200" alt="" loading="lazy"></span></a>
+      <p class="rec-k"><span>No. 4</span><span>Single</span><span>Nov 26, 2026</span></p>
+      <h3><a href="/i-want-to-want/">I Want to Want</a></h3>
+      <p class="rec-p">Every reason to keep going, none of the feeling yet. The dogs, a patch of dirt, and the step before hope.</p>
+      <div class="rec-go"><button class="btn sm" type="button" data-listen>Play it</button><a class="more-link" href="/i-want-to-want/">The story behind it</a></div>
+      <div class="rec-player" hidden></div>
+    </article>
+    <article class="rec" data-title="I Can&#39;t See the Glass" data-spotify="track/7MDmSQ0mj1qzWmx2766evC">
+      <a class="rec-art" href="/i-cant-see-the-glass/" tabindex="-1" aria-hidden="true"><span class="sleeve"><img src="/art/i-cant-see-the-glass.jpg" width="1200" height="1200" alt="" loading="lazy"></span></a>
+      <p class="rec-k"><span>No. 3</span><span>Single</span><span>Oct 15, 2026</span></p>
+      <h3><a href="/i-cant-see-the-glass/">I Can't See the Glass</a></h3>
+      <p class="rec-p">It started as a drawing: a path, glass walls you can't see until you hit them, and the X's at the bottom.</p>
+      <div class="rec-go"><button class="btn sm" type="button" data-listen>Play it</button><a class="more-link" href="/i-cant-see-the-glass/">The story behind it</a></div>
+      <div class="rec-player" hidden></div>
+    </article>
+    <article class="rec" data-title="Hard to Break" data-spotify="track/49rhVBxgcvxZcR49DWossU">
+      <a class="rec-art" href="/hard-to-break/" tabindex="-1" aria-hidden="true"><span class="sleeve"><img src="/art/hard-to-break.jpg" width="1200" height="1200" alt="" loading="lazy"></span></a>
+      <p class="rec-k"><span>No. 2</span><span>Single</span><span>Aug 28, 2026</span></p>
+      <h3><a href="/hard-to-break/">Hard to Break</a></h3>
+      <p class="rec-p">Concrete is crushed stone. Nothing standing anywhere wasn't broken first.</p>
+      <div class="rec-go"><button class="btn sm" type="button" data-listen>Play it</button><a class="more-link" href="/hard-to-break/">The story behind it</a></div>
+      <div class="rec-player" hidden></div>
+    </article>
+    <article class="rec rec-ep" data-title="The Same Right Hand" data-spotify="album/2Wc209JAmYvbEH7PmfiEoW" data-spotify-h="352">
+      <a class="rec-art" href="/still-here/" tabindex="-1" aria-hidden="true"><span class="sleeve"><img src="/art/the-same-right-hand.jpg" width="640" height="640" alt="" loading="lazy"></span></a>
+      <p class="rec-k"><span>No. 1</span><span>EP, 5 songs</span><span>July 2026</span></p>
+      <h3>The Same Right Hand</h3>
+      <p class="rec-p">Start here. <a href="/still-here/">Still Here</a> is the song that started it all.</p>
+      <ol class="tracks">
+        <li><a href="/still-here/">Still Here</a><small>The story</small></li>
+        <li><a href="/all-the-wrong-reasons/">All the Wrong Reasons</a><small>The story</small></li>
+        <li>One More Day</li>
+        <li>The Gate</li>
+        <li>We Carry Our Own</li>
+      </ol>
+      <div class="rec-go"><button class="btn sm" type="button" data-listen>Play it</button><a class="more-link" href="/music/">All the music</a></div>
+      <div class="rec-player" hidden></div>
+    </article>
+    <article class="rec rec-yours">
+      <a class="rec-art" href="/tell-your-story/" tabindex="-1" aria-hidden="true"><span class="sleeve kraft"><span class="stencil"><i>Phantom Soldier</i><b>Your story</b></span><span class="stencil-foot">No name on it</span></span></a>
+      <p class="rec-k"><span>The next one</span><span>Not written yet</span></p>
+      <h3><a href="/tell-your-story/">Your turn, if you want it</a></h3>
+      <p class="rec-p">Any branch, any era, any job you held. It costs nothing, you tell it your way, and your name is never on it.</p>
+      <div class="rec-go"><a class="btn sm" href="/tell-your-story/">Tell your story</a><a class="more-link" href="/how-it-works/">How it works</a></div>
+    </article>
+  </div>
+  <div class="crate-foot">
+    <p>No names. That's the rule on every song, including the first ones. <a href="/stories/">All the stories</a> &nbsp; <a href="/music/">All the music</a></p>
+  </div>
 </section>
 
-<!-- ================= HOW IT WORKS ================= -->
-<section class="band" id="how">
-  <div class="wrap">
+<!-- ================= HOW IT WORKS: the back of the sleeve ================= -->
+<section class="backcover" id="how">
+  <div class="sheet">
+    <p class="kicker">Side A</p>
     <h2>How it works</h2>
-    <p class="lead" style="margin-top:14px">Four steps. The story stays in your control the whole way.</p>
-    <ol class="brief">
-      <li><span class="n" aria-hidden="true">1</span><div><h3>You tell the story</h3><p>A paragraph is enough to start.</p></div></li>
-      <li><span class="n" aria-hidden="true">2</span><div><h3>A real person writes you back</h3><p>Same person the whole way through.</p></div></li>
-      <li><span class="n" aria-hidden="true">3</span><div><h3>Words first, then the song</h3><p>You read every line and push back until it's right.</p></div></li>
-      <li><span class="n" aria-hidden="true">4</span><div><h3>It goes out under one name</h3><p>Released as Phantom Soldier. Your name isn't on it. If it helped you, pass it on.</p></div></li>
+    <p class="lead">Four steps. The story stays in your control the whole way.</p>
+    <ol class="sidea">
+      <li><span class="n" aria-hidden="true">A1</span><h3>You tell the story</h3><p>A paragraph is enough to start.</p></li>
+      <li><span class="n" aria-hidden="true">A2</span><h3>A real person writes you back</h3><p>Same person the whole way through.</p></li>
+      <li><span class="n" aria-hidden="true">A3</span><h3>Words first, then the song</h3><p>You read every line and push back until it's right.</p></li>
+      <li><span class="n" aria-hidden="true">A4</span><h3>It goes out under one name</h3><p>Released as Phantom Soldier. Your name isn't on it. If it helped you, pass it on.</p></li>
     </ol>
-    <p style="margin:26px 0 0"><a class="btn" href="/how-it-works/">Read how it works</a></p>
+    <p class="go"><a class="btn" href="/how-it-works/">Read how it works</a></p>
+    <p class="imprint">Phantom Soldier &middot; Released under one name &middot; No names on it</p>
   </div>
 </section>
 
