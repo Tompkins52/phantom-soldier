@@ -181,6 +181,7 @@
   }
   function initRecords(scope) {
     scope = scope || doc;
+    if (!doc.querySelector('link[href="/records.css"]')) return;   // an older copy of a page, still in a browser's cache, has no styles for the records
     var rig = scope.querySelector('[data-rig]');
     if (rig && !rig.querySelector('.disc')) {
       // the record on the turntable is whatever the site player plays (the data-audio lines on <body>)
